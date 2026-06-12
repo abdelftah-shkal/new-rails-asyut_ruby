@@ -1,0 +1,29 @@
+<div class="container">
+  <h1>Posts</h1>
+  <%= link_to "New Post", new_post_path, class: "btn btn-primary" %>
+
+  <% if @posts.any? %>
+    <table class="table mt-3">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @posts.each do |post| %>
+          <tr>
+            <td><%= post.title %></td>
+            <td>
+              <%= link_to "Show", post_path(post), class: "btn btn-sm btn-info" %>
+              <%= link_to "Edit", edit_post_path(post), class: "btn btn-sm btn-warning" %>
+              <%= link_to "Delete", post_path(post), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-danger" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p class="mt-3">No posts yet. <%= link_to "Create one", new_post_path %></p>
+  <% end %>
+</div>
